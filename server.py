@@ -4,14 +4,11 @@
 #     "fastapi>=0.165.1",
 #     "ical>=14.3.1",
 #     "pydantic>=2.14.4",
-#     "pyyaml>=6.0.4",
 #     "requests>=2.34.2",
 #     "uvicorn>=0.55.0",
 # ]
 # ///
 import requests
-import yaml
-from pprint import pprint
 from pydantic import BaseModel, TypeAdapter
 from ical.calendar import Calendar
 from ical.event import Event
@@ -104,19 +101,6 @@ def full_chain(token: str) -> str:
 def to_crlf(s: str) -> str:
     return s.replace("\r\n", "\n").replace("\n", "\r\n")
     
-def token_from_config():
-    with open("config.yaml") as file:
-        data = yaml.safe_load(file)
-        token = data["token"]
-    
-    return token  
-    
-def test():
-    token = token_from_config()
-    cal = full_chain(token)
-
-    with open("calendar.ics", "w") as file:
-        file.write(IcsCalendarStream.calendar_to_ics(cal))
     
 app = FastAPI()
 
