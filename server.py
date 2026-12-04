@@ -38,6 +38,9 @@ class TMetricPolicy(BaseModel):
 
 class TMetricStatus(str, Enum):
     APPROVED = 'Approved'
+    DENIED = 'Denied'
+    NEEDS_APPROVAL = 'NeedsApproval'
+    MISSED_WORKDAY = 'MissedWorkday'
     
     
 class TMetricTimeOff(BaseModel):
